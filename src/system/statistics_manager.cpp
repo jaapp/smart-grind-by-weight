@@ -75,16 +75,18 @@ void StatisticsManager::init(Preferences* prefs) {
 }
 
 void StatisticsManager::update_grind_session(float final_weight, float error_grams, uint8_t pulse_count,
-                                             bool is_weight_mode, uint32_t motor_time_ms) {
+                                             bool is_weight_mode, uint32_t motor_time_ms, uint8_t profile_id) {
     if (!initialized_) return;
 
     StatsLockGuard lock(g_stats_mutex);
 
     snapshot_.total_grinds++;
 
-    if (final_weight <= 10.0f) {
+    // A time-mode session may not have a final weight. Classify by its
+    // latched profile, including custom profiles with small target weights.
+    if (profile_id == 0) {
         snapshot_.single_shots++;
-    } else if (final_weight <= 22.0f) {
+    } else if (profile_id == 1) {
         snapshot_.double_shots++;
     } else {
         snapshot_.custom_shots++;
