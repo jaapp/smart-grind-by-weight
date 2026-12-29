@@ -178,7 +178,8 @@ void GrindLogger::end_grind_session(const char* final_result, float final_weight
             current_session->error_grams,
             pulse_count,
             is_weight_mode,
-            current_session->total_motor_on_time_ms
+            current_session->total_motor_on_time_ms,
+            current_session->profile_id
         );
     }
 
